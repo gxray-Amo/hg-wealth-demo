@@ -12,7 +12,7 @@
     <meta property="og:image" content="og-image.png">
     <title>[DEMO] 世承家族財富顧問｜Heritage Gate Wealth Advisory · 家族財富傳承與資產治理 動態顧問工作台</title>
     <meta name="application-name" content="世承家族財富顧問 Heritage Gate Wealth Advisory">
-    <meta name="description" content="世承家族財富顧問（Heritage Gate Wealth Advisory）· FAMILY GOVERNANCE & TAX PLANNING · 家族財富傳承與資產治理內部顧問平台">
+    <meta name="description" content="世承家族財富顧問（Heritage Gate Wealth Advisory）· FAMILY GOVERNANCE &amp; TAX PLANNING · 家族財富傳承與資產治理內部顧問平台">
     <meta property="og:title" content="世承家族財富顧問｜Heritage Gate Wealth Advisory">
     <meta property="og:site_name" content="世承家族財富顧問 Heritage Gate Wealth Advisory">
     <style id="wah-offline-css">
@@ -5664,7 +5664,7 @@ table.data tfoot td{border-top:1.2pt solid var(--c-accent)}
   }
 
   function escapeHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
   const DISCLAIMERS = {
@@ -6865,8 +6865,8 @@ window.WAH_DOWNLOADS = [
 
   function esc(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-      .replace(/"/g, '"').replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function formatSize(n) {
@@ -6976,7 +6976,7 @@ window.WAH_DOWNLOADS = [
 
     </script>
 <script>
-/* WAH_ESC_V1 */ /* WAH_ESC_V2 */ function wahEsc(s) { return String(s == null ? '' : s).replace(/[&<>"'`]/g, function (ch) { return ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;', '`': '&#96;' })[ch]; }); }
+/* WAH_ESC_V1 */ /* WAH_ESC_V2 */ function wahEsc(s) { return String(s == null ? '' : s).replace(/[&<>"'`]/g, function (ch) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' })[ch]; }); }
         // =========================================================================
         // 0. 平板／觸控相容層（2026-11-03）：安全儲存、觸控偵測、捲動提示、觸控說明、下載與複製工具
         //    ※ 純介面相容，不涉及任何稅額或財務計算
@@ -7603,7 +7603,7 @@ window.WAH_DOWNLOADS = [
             return out;
         }
         function finPlanDualHtml(c) {
-            const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&', '<': '<', '>': '>', '"': '"' })[ch]);
+            const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
             const lines = finPlanDualLines(c, fpBook);
             const N = (v, pend) => v === null || v === undefined ? (pend ? '<span class="fp-pend-tag">待填市價</span>' : '<span class="text-slate-400">—</span>') : fpFmtN(Math.round(v));
             const body = lines.map(l => l.total
@@ -7922,7 +7922,7 @@ window.WAH_DOWNLOADS = [
             const total = all.reduce((a, b) => a + b.length, 0); const u = new Uint8Array(total); let q = 0; all.forEach(b => { u.set(b, q); q += b.length; });
             return u;
         }
-        function fpXmlEsc(s) { return String(s).replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"'); }
+        function fpXmlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
         function fpPatchSheetXml(xml, sh, book) {
             const inputRefs = new Set(fpInputRefs(sh));
             const numStr = (v) => (Number.isFinite(v) ? String(v) : '0');
@@ -10054,8 +10054,8 @@ window.WAH_DOWNLOADS = [
 
         function escapeHtml(v) {
             return String(v == null ? '' : v)
-                .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>')
-                .replace(/"/g, '"').replace(/'/g, '&#39;');
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
         function rxMoney(n) { return "$ " + Math.round(Number(n || 0)).toLocaleString('en-US'); }
         function rxWan(n) { return (Math.round(Number(n || 0) / 1000) / 10).toLocaleString('en-US') + ' 萬'; }
@@ -11696,7 +11696,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
     finOpen: { inex: true, bs: true, dual: true },
     lastAct: null
   };
-  function esc(v) { return (typeof escapeHtml === 'function') ? escapeHtml(v) : String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[c]; }); }
+  function esc(v) { return (typeof escapeHtml === 'function') ? escapeHtml(v) : String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return (typeof fmtMoney === 'function') ? fmtMoney(n) : '$ ' + Math.round(Number(n || 0)).toLocaleString('en-US'); }
   function nf(n) { return Math.round(Number(n || 0)).toLocaleString('en-US'); }
   function compact(n) {
@@ -12103,7 +12103,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
   var ROOT_ID = 'wah-gap-root';
   var openSet = { 'gap:death': true, 'prop-sum': true };
   var timer = null, lastFocus = null;
-  function esc(s) { return (typeof escapeHtml === 'function') ? escapeHtml(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[m]; }); }
+  function esc(s) { return (typeof escapeHtml === 'function') ? escapeHtml(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function N(v) { return Number(v).toLocaleString('en-US'); }
   function wan(v) { return v === null || v === undefined ? '待填' : N(Math.round(v / 10000)) + ' 萬'; }
   function yuan(v) { return v === null || v === undefined ? '' : N(Math.round(v)); }
@@ -12399,7 +12399,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
 
   function esc(s) {
     return String(s == null ? '' : s)
-      .replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
   function num(v) {
     if (v === '' || v === null || v === undefined) return null;
@@ -12805,7 +12805,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
       ? '遺產稅稅價與市價的對照資料不足，標示為待填。'
       : ('遺產稅以稅價 ' + fmtCompact(taxGross) + '元計算，與市價相差約 ' + fmtCompact(gapMV) + '元。稅價用於稅務試算，市價用於財務規劃。');
 
-    var inner = chapterHead('Family & Assets', '家庭與資產總覽', '市價淨資產與家庭成員') +
+    var inner = chapterHead('Family &amp; Assets', '家庭與資產總覽', '市價淨資產與家庭成員') +
       kpis + chart +
       '<div class="rpt-chart__title">家庭成員與繼承關係</div>' +
       '<div class="rpt-family">' + (people || '<p class="rpt-fine">尚未填寫家庭成員。</p>') + '</div>' +
@@ -12932,7 +12932,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
       : ('退休金已備約 ' + fmtCompact(retHave) + '元，需求約 ' + fmtCompact(retNeed) + '元' +
         (retNeed ? '，達成率 ' + fmtPct(retHave / retNeed) : '') + '。');
 
-    var inner = chapterHead('Income, Expenses & Retirement', '收支與退休', '每年留下多少，退休準備得如何') +
+    var inner = chapterHead('Income, Expenses &amp; Retirement', '收支與退休', '每年留下多少，退休準備得如何') +
       kpis + chart + meters + retBox +
       callout('這一頁的三件事', [c1, c2, c3]) +
       advisorBlock(ctx, 'cashflow');
@@ -13428,7 +13428,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
       '<li>確認本表優先順序與期程</li><li>與顧問確認建議方向與額度</li>' +
       '<li>補齊試算所需、尚未齊備的證明文件</li><li>再依確認後的方案辦理</li>' +
       '</ul></div>' + advisorBlock(ctx, 'action-plan') + '</div>';
-    var inner = chapterHead('Action Plan & Budget', '顧問建議與行動清單', '行動清單與預算總表') +
+    var inner = chapterHead('Action Plan &amp; Budget', '顧問建議與行動清單', '行動清單與預算總表') +
       '<p class="rpt-fine">彙整上一頁已啟用的提案。費用與期程以顧問填寫為準；空白則標示待填或 —。</p>' +
       table + next;
     return page('action-plan', inner, ctx);
@@ -14052,7 +14052,7 @@ ${runPrescriptionRules(c, act, { docList: (typeof getClientDocList === 'function
   var RATE = { life: 0.00486, savings: 0.162, investment: 1, medical: 0, annuity: 0.1 };
   var S = { clientId: undefined, docs: [], cur: 0, sel: 'sumAssured', zoom: 1, rot: 0, upN: 0, msg: '' };
 
-  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) { return { '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[m]; }); }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function money(n) { n = Math.round(Number(n) || 0); return n ? n.toLocaleString('en-US') : ''; }
   function num(s) { return Number(String(s || '').replace(/[^\d.]/g, '')) || 0; }
   function client() { try { return typeof getActiveClient === 'function' ? getActiveClient() : null; } catch (e) { return null; } }
